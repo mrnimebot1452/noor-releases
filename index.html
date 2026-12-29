@@ -1,2 +1,450 @@
 <!doctype html>
-<html lang="bn"><meta charset="utf-8"><title>নূর | Noor</title><meta http-equiv="refresh" content="0; url=open/"><p><a href="open/">Noor</a></p></html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>নূর, নামাজের সঙ্গী</title>
+<meta name="claude:search" content="Website page for the Noor prayer app, in Bangla with a button for English. It tells what the app does, shows real pictures of its pages and has download buttons for Android and Windows. The page passes through the skies of the five prayers, from night to dawn, noon, afternoon, sunset and night again.">
+<meta name="description" content="নামাজের সময় ও অ্যালার্ম, অর্থসহ কুরআন, দোয়া, আর আপনজনের সাথে একসাথে ইবাদত। অ্যান্ড্রয়েড ফোন ও উইন্ডোজ পিসির জন্য, টাকা লাগে না।">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mrnimebot1452.github.io/noor-releases/">
+<meta property="og:title" content="নূর: নামাজের পাশে, সারাদিন">
+<meta property="og:description" content="Prayer times, alarms, the Quran with meaning, duas and family groups. Free for Android phones and Windows.">
+<meta property="og:image" content="https://mrnimebot1452.github.io/noor-releases/site/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a1730">
+<link rel="icon" type="image/webp" href="site/logo.webp">
+<link rel="preload" href="site/hind-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Hind;font-weight:400;font-display:swap;src:url(site/hind-Regular.woff2) format("woff2")}
+@font-face{font-family:Hind;font-weight:700;font-display:swap;src:url(site/hind-Bold.woff2) format("woff2")}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;background:#0a1a1c}
+body{color-scheme:dark;font:400 17px/1.65 Hind,"Noto Sans Bengali",sans-serif;color:#fff;background:#0a1a1c;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible,summary:focus-visible{outline:3px solid #ffd77a;outline-offset:4px;border-radius:12px}
+.in{width:min(1180px,100% - 40px);margin-inline:auto}
+
+/* one sky for each prayer, with the same mosque under it */
+.sky{position:relative;isolation:isolate;overflow:hidden;color:var(--ink);background:linear-gradient(var(--top),var(--low) calc(100% - 90px))}
+.night{--top:#081226;--low:#2d5583;--ink:#fff;--soft:#cfdcec;--far:#234468;--mid:#17334d;--near:#0f2b2c;--bloom:#c99a2e;--dome:#23807d;--shade:#175a5e;--wall:#8a9bab;--wall2:#64788c;--win:#ffd77a}
+.fajr{--top:#93aedb;--low:#ffd3ac;--ink:#1f1a3a;--soft:#3a3355;--far:#d79f9c;--mid:#9a7488;--near:#4d6446;--bloom:#f3c944;--dome:#3b8f8c;--shade:#2a6d72;--wall:#fbe3cf;--wall2:#dcb4a9;--win:#ffc85a}
+.zuhr{--top:#46a9e4;--low:#cfeefa;--ink:#04243a;--soft:#0c3650;--far:#9accc4;--mid:#62a66e;--near:#36793a;--bloom:#ffdc4a;--dome:#17938a;--shade:#0f6e6c;--wall:#fff;--wall2:#cfdfe2;--win:#2f6f86}
+.asr{--top:#f2b02c;--low:#ffe7a6;--ink:#331d00;--soft:#4c3208;--far:#e3b45a;--mid:#ae8232;--near:#667127;--bloom:#ffe04f;--dome:#24847a;--shade:#186259;--wall:#fff3d6;--wall2:#e0bd80;--win:#8a5a1c}
+.magh{--top:#2e164a;--low:#e2664a;--ink:#fff;--soft:#f3dbe2;--far:#8f3550;--mid:#54223f;--near:#2a1a2b;--bloom:#c96a3a;--dome:#2d5f72;--shade:#1f4558;--wall:#c98d84;--wall2:#92576a;--win:#ffd77a}
+.isha{--top:#050b1a;--low:#1b3d5c;--ink:#fff;--soft:#c6d5e4;--far:#17324d;--mid:#10263a;--near:#0a1a1c;--bloom:#8a6c24;--dome:#1c6a6a;--shade:#124a4f;--wall:#6d8092;--wall2:#4b5f74;--win:#ffd77a}
+.sky>.in{position:relative;z-index:2}
+.land{position:absolute;inset:auto 0 0;height:var(--h);z-index:1;pointer-events:none}
+.land svg{position:absolute;display:block}
+.hills{inset:0;width:100%;height:100%}
+.mosque{bottom:32%;left:var(--at,8%);height:112%;width:auto}
+.field{position:absolute;inset:auto 0 0;width:100%;height:calc(var(--h)*.42);z-index:3;pointer-events:none;display:block}
+.sky{--h:clamp(150px,19vw,270px);padding-bottom:calc(var(--h)*.3)}
+.orb{position:absolute;z-index:0;border-radius:50%;pointer-events:none}
+.stars{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+header{position:relative;z-index:4;display:flex;align-items:center;gap:26px;padding-block:18px}
+.name{display:flex;align-items:center;gap:12px;font-size:25px;font-weight:700;text-decoration:none;margin-right:auto}
+.name img{width:42px;height:42px;border-radius:11px}
+header a.l{text-decoration:none;padding-block:10px}
+header a.l:hover{text-decoration:underline;text-underline-offset:6px}
+#lang{font:700 16px/1 Hind,sans-serif;min-height:46px;padding:0 20px;border-radius:23px;border:1px solid #ffffff4d;background:#ffffff1f;color:#fff;cursor:pointer;transition:transform .12s}
+#lang:hover{background:#ffffff33}
+#lang:active{transform:scale(.96)}
+#lang:focus-visible{outline:3px solid #ffd77a;outline-offset:3px}
+
+h1{font-size:clamp(42px,5.6vw,72px);line-height:1.16;text-wrap:balance}
+h2{font-size:clamp(31px,3.7vw,48px);line-height:1.24;text-wrap:balance}
+h3{font-size:19px;line-height:1.4}
+.say{color:var(--soft);font-size:19px;margin-top:16px;max-width:33em;text-wrap:pretty}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:9px 22px 9px 18px;border-radius:17px;text-decoration:none;font-weight:700;line-height:1.3;background:linear-gradient(#ffe9ae,#e9b04a);color:#2b1a00;box-shadow:inset 0 1px #fff9,0 10px 24px #0005;transition:transform .12s,box-shadow .12s}
+.btn svg{width:27px;height:27px;flex:none}
+.btn small{display:block;font-weight:400;font-size:14px}
+.btn.two{background:linear-gradient(#24456b,#183353);color:#fff;box-shadow:inset 0 1px #fff3,0 10px 24px #0004}
+.btn:active{transform:translateY(2px) scale(.985);box-shadow:inset 0 1px #fff6,0 3px 8px #0005}
+.note{font-size:15px;color:var(--soft);margin-top:14px}
+
+.hero main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:40px;align-items:start;padding-top:clamp(16px,4vw,56px)}
+.hero .words{padding-bottom:calc(var(--h)*1.3)}
+.both{position:relative;align-self:end}
+.hero .both{margin-bottom:calc(var(--h)*.12)}
+.win{border-radius:13px;overflow:hidden;box-shadow:0 0 0 1px #ffffff2e,0 30px 60px #0008}
+.both .win{width:128%}
+.both .ph{position:absolute;left:-7%;bottom:-13%;width:35%}
+.both{padding-bottom:9%}
+
+.ph{border-radius:13.5% / 6.4%;padding:1.9%;background:linear-gradient(120deg,#3b4654,#0c1118 30%,#0c1118 70%,#46525f);box-shadow:0 26px 50px #0006,inset 0 0 0 1px #ffffff26}
+.ph img{width:100%;border-radius:12% / 5.6%}
+
+.part{padding-top:clamp(54px,7vw,100px)}
+.part .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:end}
+.part .words{align-self:start;padding-bottom:calc(var(--h)*1.28)}
+.part.flip .words{order:2}
+.when{font-weight:700;font-size:20px;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.when svg{width:26px;height:26px}
+dl{margin-top:26px;display:grid;gap:17px}
+dt{font-weight:700;font-size:19px;line-height:1.4}
+dd{margin:0;color:var(--soft);max-width:34em}
+.pair{display:flex;justify-content:center;align-items:flex-end;gap:5%}
+.pair .ph{width:min(47%,276px)}
+.pair .ph:nth-child(2){margin-bottom:62px}
+
+.desk .in{display:block}
+.desk .words{padding-bottom:40px}
+.desk dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.pcs{position:relative;padding-bottom:0}
+.pcs .win:first-child{width:77.5%}
+.pcs .mini{position:absolute;right:0;bottom:30%;width:21%}
+
+.ground{background:#0a1a1c;padding-block:clamp(48px,6vw,84px);--soft:#b9cbcb}
+.more{columns:3;column-gap:44px;list-style:none;padding:0;margin-top:26px}
+.more li{break-inside:avoid;padding-bottom:17px;color:var(--soft)}
+.more b{display:block;color:#fff;font-size:18px;line-height:1.4}
+.get{background:linear-gradient(#ffe3a0,#eeb850);color:#2b1a00;--soft:#4c3208;padding-block:clamp(48px,6vw,84px)}
+.get a:focus-visible{outline-color:#2b1a00}
+.two-up{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);margin-top:30px}
+.two-up .btn{background:linear-gradient(#1d4a55,#0c2a33);color:#fff;width:100%;min-height:72px;font-size:20px;padding-inline:24px}
+.two-up .btn svg{width:34px;height:34px}
+ol{padding-left:1.4em;margin-top:18px;display:grid;gap:7px}
+li::marker{font-weight:700}
+:lang(bn) ol{list-style:bengali}
+.get p.note{color:var(--soft);font-size:16px;margin-top:26px;max-width:46em}
+details{border-top:1px solid #ffffff24;max-width:860px}
+details:last-of-type{border-bottom:1px solid #ffffff24}
+summary{cursor:pointer;font-weight:700;font-size:19px;padding:15px 40px 15px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:24px;width:9px;height:9px;border:solid #ffd77a;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .15s}
+details[open] summary::after{transform:translateY(5px) rotate(225deg)}
+details p{color:var(--soft);padding-bottom:18px;max-width:42em}
+.ask h2{margin-bottom:22px}
+footer{border-top:1px solid #ffffff1c;padding-block:30px 40px;color:#b9cbcb;font-size:16px}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:center;justify-content:space-between}
+footer p{max-width:36em}
+[hidden]{display:none!important}
+/* a phone with "Desktop site" on shows a 980px page very small: make the words bigger */
+.far header{zoom:1.5}
+.far .words,.far .ground .in,.far .get .in,.far footer .in{zoom:1.32}
+.far header a.l{display:none}
+.far .hero .words,.far .part .words{padding-bottom:calc(var(--h)*1.02)}
+.far .desk .words{padding-bottom:30px}
+.far .more{columns:2}
+
+@media(max-width:860px){
+  header a.l{display:none}
+  .hero main,.part .in{grid-template-columns:minmax(0,1fr);gap:34px}
+  .hero .words,.part .words{padding-bottom:0}
+  .part.flip .words{order:0}
+  .sky{--at:50%;--h:170px}
+  .mosque{transform:translateX(-50%)}
+  .hero .both{width:100%;margin-top:4px;padding-bottom:0}
+  .both .win{width:112%;margin-left:14%}
+  .both .ph{left:0;width:33%;bottom:-20%}
+  .hero{padding-bottom:230px}
+  .part{padding-bottom:58px}
+  .desk{padding-bottom:210px}
+  .desk dl{grid-template-columns:minmax(0,1fr);gap:17px}
+  .desk .words{padding-bottom:32px}
+  .moon{left:auto!important;right:-26px;top:74px!important;width:84px!important}
+  .pcs .win:first-child{width:118%}
+  .pcs .mini{width:44%;right:-6px;bottom:-22%}
+  .more{columns:2;column-gap:24px}
+  .two-up{grid-template-columns:minmax(0,1fr);gap:40px}
+}
+@media(max-width:480px){
+  .btns .btn{width:100%}
+  .pair .ph:nth-child(2){margin-bottom:40px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="hills" viewBox="0 0 1440 270" preserveAspectRatio="xMidYMax slice">
+      <path fill="var(--far)" d="M0 128C130 84 250 82 390 116S640 150 800 104s280-40 400-6 180 22 240 4v168H0z"/>
+      <path fill="var(--mid)" d="M0 176c40-18 52-34 84-32 20-22 58-20 74 2 26-12 50 0 58 16 90 14 190-2 300-8s200 26 330 12c30-24 58-26 78-8 18-24 62-26 82 0 28-10 50 4 56 18 110 6 260-12 378-26v120H0z"/>
+    </symbol>
+    <symbol id="field" viewBox="0 0 1440 114" preserveAspectRatio="xMidYMax slice">
+      <path fill="var(--near)" d="M0 30C200 4 420 40 700 22s520-22 740 6v86H0z"/>
+      <g fill="none" stroke="var(--bloom)" stroke-linecap="round">
+        <path id="blooms1" stroke-width="7"/>
+        <path id="blooms2" stroke-width="10"/>
+      </g>
+    </symbol>
+    <symbol id="mosque" viewBox="0 0 330 250">
+      <g fill="var(--wall)"><path d="M22 92h20v158H22zM288 92h20v158h-20z"/><path d="M56 158h218v92H56z"/><path d="M100 128h130v34H100z"/></g>
+      <g fill="var(--wall2)"><path d="M34 92h8v158h-8zM300 92h8v158h-8z"/><path d="M17 88h30v8H17zM283 88h30v8h-30zM17 146h30v7H17zM283 146h30v7h-30zM52 154h226v7H52zM96 124h138v7H96z"/><path d="M248 161h26v89h-26z"/></g>
+      <g fill="var(--dome)"><path d="M165 26c4 20 58 34 58 74 0 10-4 18-10 24h-96c-6-6-10-14-10-24 0-40 54-54 58-74z"/><path d="M78 118c2 9 26 15 26 30 0 3 0 4-1 6H53c-1-2-1-3-1-6 0-15 24-21 26-30zM252 118c2 9 26 15 26 30 0 3 0 4-1 6h-50c-1-2-1-3-1-6 0-15 24-21 26-30z"/><path d="M32 44c2 12 14 18 14 32v12H18V76c0-14 12-20 14-32zM298 44c2 12 14 18 14 32v12h-28V76c0-14 12-20 14-32z"/></g>
+      <g fill="var(--shade)"><path d="M165 26c4 20 58 34 58 74 0 10-4 18-10 24h-26c14-34 2-66-22-98z"/><path d="M252 118c2 9 26 15 26 30 0 3 0 4-1 6h-13c4-14-2-26-12-36zM78 118c2 9 26 15 26 30 0 3 0 4-1 6H90c4-14-2-26-12-36zM298 44c2 12 14 18 14 32v12h-9c2-18 0-32-5-44zM32 44c2 12 14 18 14 32v12h-9c2-18 0-32-5-44z"/></g>
+      <path d="M165 4v24M32 30v16M298 30v16M78 106v14M252 106v14" stroke="var(--bloom)" stroke-width="3" stroke-linecap="round"/>
+      <g fill="var(--win)"><path d="M165 172c3 9 25 16 25 38v40h-50v-40c0-22 22-29 25-38z"/><path d="M88 184c2 6 13 10 13 23v17H75v-17c0-13 11-17 13-23zM118 184c2 6 11 10 11 23v17h-22v-17c0-13 9-17 11-23zM212 184c2 6 11 10 11 23v17h-22v-17c0-13 9-17 11-23zM240 184c2 6 9 10 9 23v17h-18v-17c0-13 7-17 9-23z"/><path d="M32 112c1 3 5 5 5 11v11H27v-11c0-6 4-8 5-11zM298 112c1 3 5 5 5 11v11h-10v-11c0-6 4-8 5-11z"/></g>
+    </symbol>
+    <symbol id="droid" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 2.5h10A1.5 1.5 0 0 1 18.500 4v16a1.500 1.500 0 0 1-1.500 1.500H7A1.500 1.500 0 0 1 5.500 20V4A1.500 1.500 0 0 1 7 2.500zM12 6.500v7m-3-2.800 3 3 3-3M10.500 18.300h3"/></symbol>
+    <symbol id="pc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" d="M3.500 4h17A1.500 1.500 0 0 1 22 5.500v10a1.500 1.500 0 0 1-1.500 1.500h-17A1.500 1.500 0 0 1 2 15.500v-10A1.500 1.500 0 0 1 3.500 4zM12 7v6m-2.700-2.500L12 13l2.700-2.500M8 20.500h8"/></symbol>
+  </defs>
+</svg>
+
+<div class="sky night hero">
+  <svg class="stars" aria-hidden="true"><path class="st" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="2.600"/></svg>
+  <svg class="orb moon" style="left:43%;top:84px;width:92px" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#f7efd6"/><path d="M50 4a46 46 0 0 1 0 92c26-22 26-70 0-92z" fill="#cdbf9b"/><g fill="#ddd0ac"><circle cx="34" cy="36" r="8"/><circle cx="46" cy="64" r="11"/><circle cx="24" cy="58" r="4"/></g></svg>
+  <header class="in" style="z-index:4">
+    <a class="name" href="#"><img src="site/logo.webp" alt="" width="42" height="42"><span data-en="Noor">নূর</span></a>
+    <a class="l" href="#what" data-en="What's inside">কী কী আছে</a>
+    <a class="l" href="#pcapp" data-en="Noor on PC">পিসির নূর</a>
+    <a class="l" href="#ask" data-en="Questions">প্রশ্ন</a>
+    <a class="l" href="#get" data-en="Download">ডাউনলোড</a>
+    <button id="lang" type="button" lang="en">English</button>
+  </header>
+  <main class="in">
+    <div class="words">
+      <h1 data-en="Beside your prayers, all day">নামাজের পাশে, সারাদিন</h1>
+      <p class="say" data-en="Prayer times and alarms, the Quran with meaning, duas, and worship together with the people you love. All in one app, on your phone and your PC.">নামাজের সময় আর অ্যালার্ম, অর্থসহ কুরআন, দোয়া, আর আপনজনের সাথে একসাথে ইবাদত। সব এক অ্যাপে, ফোনে আর পিসিতে।</p>
+      <div class="btns" id="top">
+        <a class="btn a" href="https://github.com/mrnimebot1452/noor-releases/releases/latest/download/noor.apk"><svg aria-hidden="true"><use href="#droid"/></svg><span data-en="Get it for your phone<small>Android</small>">ফোনের জন্য নামান<small>অ্যান্ড্রয়েড</small></span></a>
+        <a class="btn two w" href="https://github.com/mrnimebot1452/noor-pc-releases/releases/latest/download/Noor-Setup.exe"><svg aria-hidden="true"><use href="#pc"/></svg><span data-en="Get it for your PC<small>Windows</small>">পিসির জন্য নামান<small>উইন্ডোজ</small></span></a>
+      </div>
+      <p class="note" id="tip" data-en="It is free to download.">নামাতে টাকা লাগে না।</p>
+    </div>
+    <div class="both">
+      <div class="win"><img src="site/pc.webp" width="1600" height="853" data-alt="Noor on a PC: night sky, time left until Fajr and the prayers of today" alt="পিসিতে নূর: রাতের আকাশ, ফজর পর্যন্ত বাকি সময় আর আজকের নামাজ"></div>
+      <div class="ph"><img src="site/home.webp" width="600" height="1290" data-alt="Noor on a phone: time left until Fajr, the five prayers, sehri and iftar" alt="ফোনে নূর: ফজর পর্যন্ত বাকি সময়, পাঁচ ওয়াক্ত, সেহরি ও ইফতার"></div>
+    </div>
+  </main>
+  <div class="land" aria-hidden="true"><svg class="hills"><use href="#hills"/></svg><svg class="mosque" viewBox="0 0 330 250"><use href="#mosque"/></svg></div>
+  <svg class="field" aria-hidden="true"><use href="#field"/></svg>
+</div>
+
+<section class="sky fajr part flip" id="what" style="--at:66%">
+  <svg class="orb" style="left:49%;bottom:calc(var(--h)*.3);width:clamp(120px,15vw,210px)" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#ffe9bd"/><circle cx="50" cy="50" r="38" fill="#fff6dd"/></svg>
+  <div class="in">
+    <div class="words">
+      <p class="when"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 6v3M4.500 10l2 2M19.500 10l-2 2"/></svg><span data-en="Fajr">ফজর</span></p>
+      <h2 data-en="Let Noor wake you up">ঘুম ভাঙানোর দায়িত্ব নূরের</h2>
+      <dl>
+        <div><dt data-en="An alarm for the prayers you choose">যে ওয়াক্তে চান, সেই ওয়াক্তে অ্যালার্ম</dt><dd data-en="It rings until you stop it. Need a little longer? It calls you again in 5 minutes.">বন্ধ না করা পর্যন্ত বাজবে। আরেকটু ঘুমাতে চাইলে ৫ মিনিট পর আবার ডাকবে।</dd></div>
+        <div><dt data-en="The times of your own place">আপনার এলাকার সময়</dt><dd data-en="Turn on location, or pick your district. If your mosque is a minute or two different, you can match it yourself.">লোকেশন চালু করুন, নয়তো জেলার নাম বেছে নিন। মসজিদের সময়ের সাথে দু-এক মিনিট এদিক-ওদিক হলে নিজেই মিলিয়ে নিতে পারবেন।</dd></div>
+        <div><dt data-en="A call for sehri and tahajjud">সেহরি আর তাহাজ্জুদের ডাক</dt><dd data-en="Say how long before sehri ends you want to get up. Only in Ramadan, or Mondays and Thursdays too, as you like.">সেহরি শেষের কত আগে উঠবেন, বলে রাখুন। শুধু রমজানে, নাকি সোম-বৃহস্পতিবারেও, সেটাও আপনার ইচ্ছা।</dd></div>
+      </dl>
+    </div>
+    <div class="pair">
+      <div class="ph"><img loading="lazy" src="site/alarm.webp" width="600" height="1290" data-alt="The alarm page with a switch beside each prayer" alt="অ্যালার্ম পাতা, পাঁচ ওয়াক্তের পাশে একটা করে সুইচ"></div>
+      <div class="ph"><img loading="lazy" src="site/ring.webp" width="600" height="1290" data-alt="The ringing alarm with a stop button and a 5 minute snooze" alt="অ্যালার্ম বাজার পাতা, বন্ধ করুন আর ৫ মিনিট পরে আবার বোতাম"></div>
+    </div>
+  </div>
+  <div class="land" aria-hidden="true"><svg class="hills"><use href="#hills"/></svg><svg class="mosque" viewBox="0 0 330 250"><use href="#mosque"/></svg></div>
+  <svg class="field" aria-hidden="true"><use href="#field"/></svg>
+</section>
+
+<section class="sky zuhr part">
+  <svg class="orb" style="right:5%;top:46px;width:110px" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#fff3b8" opacity=".55"/><circle cx="50" cy="50" r="35" fill="#fff6cf"/></svg>
+  <div class="in">
+    <div class="words">
+      <p class="when"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.700 1.700M17.300 17.300 19 19M19 5l-1.700 1.700M6.700 17.300 5 19"/></svg><span data-en="Dhuhr">যোহর</span></p>
+      <h2 data-en="Your phone goes quiet for jamaat">জামাতে দাঁড়ালে ফোন নিজেই চুপ</h2>
+      <dl>
+        <div><dt data-en="No more ringing in the mosque">মসজিদে আর ফোন বেজে উঠবে না</dt><dd data-en="Tell Noor once when jamaat starts at your mosque. The phone stays quiet for that time, then goes back to how it was.">আপনার মসজিদে জামাত কয়টায়, একবার বলে দিন। ওই সময়ে ফোন চুপ থাকবে, নামাজ শেষে আবার আগের মতো।</dd></div>
+        <div><dt data-en="Nearby mosques, inside the app">কাছের মসজিদ, অ্যাপের ভেতরেই</dt><dd data-en="See on the map how far each one is and how long the walk takes.">ম্যাপে দেখুন কোনটা কত দূরে, হেঁটে যেতে কতক্ষণ লাগবে।</dd></div>
+        <div><dt data-en="Your prayer record">নামাজের হিসাব</dt><dd data-en="Tap once when you have prayed and it is ticked. At the end of the month Noor turns your prayers into a little story.">পড়া হলে একটা চাপ দিন, টিক পড়ে যাবে। মাস শেষে আপনার নামাজ নিয়ে ছোট্ট একটা গল্পও বানিয়ে দেবে নূর।</dd></div>
+      </dl>
+    </div>
+    <div class="pair">
+      <div class="ph"><img loading="lazy" src="site/quiet.webp" width="600" height="1290" data-alt="The quiet during jamaat page: quiet from 5:45 to 6:05 for Fajr" alt="জামাতে ফোন চুপ রাখার পাতা, ফজরে ৫:৪৫ থেকে ৬:০৫ পর্যন্ত চুপ"></div>
+      <div class="ph"><img loading="lazy" src="site/tracker.webp" width="600" height="1290" data-alt="The prayer record with a month calendar" alt="নামাজের হিসাব, মাসের ক্যালেন্ডারে পড়া নামাজ"></div>
+    </div>
+  </div>
+  <div class="land" aria-hidden="true"><svg class="hills"><use href="#hills"/></svg><svg class="mosque" viewBox="0 0 330 250"><use href="#mosque"/></svg></div>
+  <svg class="field" aria-hidden="true"><use href="#field"/></svg>
+</section>
+
+<section class="sky asr part flip" style="--at:66%">
+  <svg class="orb" style="right:2.5%;top:44px;width:clamp(74px,7.5vw,104px)" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#ffe58a" opacity=".6"/><circle cx="50" cy="50" r="38" fill="#fff0b0"/></svg>
+  <div class="in">
+    <div class="words">
+      <p class="when"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3 4.500v13c4 0 7 .5 9 2 2-1.500 5-2 9-2v-13c-4 0-7 .5-9 2zM12 6.500v13"/></svg><span data-en="Asr">আসর</span></p>
+      <h2 data-en="A little Quran, a little dhikr">একটু কুরআন, একটু জিকির</h2>
+      <dl>
+        <div><dt data-en="The whole Quran, with meaning">অর্থসহ পুরো কুরআন</dt><dd data-en="It is inside the app, so you can read without internet. You can listen too, and offline once you have downloaded a surah.">অ্যাপের ভেতরেই আছে, পড়তে ইন্টারনেট লাগে না। তেলাওয়াতও শোনা যায়, নামিয়ে রাখলে পরে নেট ছাড়াই।</dd></div>
+        <div><dt data-en="Learn a surah by heart, slowly">সূরা মুখস্থ করুন ধীরে ধীরে</dt><dd data-en="Listen to a few ayahs again and again, read along, then hide the words and check yourself.">কয়েকটা আয়াত বারবার শুনুন, সাথে পড়ুন, তারপর লেখা ঢেকে মিলিয়ে নিন।</dd></div>
+        <div><dt data-en="50 duas with pronunciation and meaning">৫০টি দোয়া, উচ্চারণ ও অর্থসহ</dt><dd data-en="Sleep, food, travel, hard times: sorted by topic. With tasbih and the 99 names of Allah.">ঘুম, খাবার, সফর, বিপদ: বিষয় ধরে সাজানো। সাথে তাসবিহ আর আল্লাহর ৯৯ নাম।</dd></div>
+      </dl>
+    </div>
+    <div class="pair">
+      <div class="ph"><img loading="lazy" src="site/surah.webp" width="600" height="1290" data-alt="Surah Yaseen, Arabic ayahs with Bangla meaning" alt="সূরা ইয়াসীন, আরবি আয়াতের নিচে বাংলা অর্থ"></div>
+      <div class="ph"><img loading="lazy" src="site/dua.webp" width="600" height="1290" data-alt="The duas page, sorted by topic" alt="দোয়ার পাতা, বিষয় ধরে সাজানো"></div>
+    </div>
+  </div>
+  <div class="land" aria-hidden="true"><svg class="hills"><use href="#hills"/></svg><svg class="mosque" viewBox="0 0 330 250"><use href="#mosque"/></svg></div>
+  <svg class="field" aria-hidden="true"><use href="#field"/></svg>
+</section>
+
+<section class="sky magh part">
+  <svg class="orb" style="left:34%;bottom:calc(var(--h)*.22);width:clamp(130px,17vw,240px)" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#f08a52"/><circle cx="50" cy="50" r="39" fill="#ffb066"/></svg>
+  <div class="in">
+    <div class="words">
+      <p class="when"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 11.500 12 4l8.500 7.500M6 10v9.500h12V10M10 19.500v-5h4v5"/></svg><span data-en="Maghrib">মাগরিব</span></p>
+      <h2 data-en="Home again, all together">ঘরে ফেরা, সবাই একসাথে</h2>
+      <dl>
+        <div><dt data-en="A group for your family">পরিবারের দল</dt><dd data-en="Send a code to bring everyone in. See who has prayed today, and give a gentle reminder.">একটা কোড পাঠিয়ে আপনজনদের ডেকে নিন। আজ কে কোন ওয়াক্ত পড়েছেন দেখা যায়, আলতো করে মনেও করিয়ে দেওয়া যায়।</dd></div>
+        <div><dt data-en="Khatm together">সবাই মিলে খতম</dt><dd data-en="Each person takes a para. Every para that is read lights a lamp, and when all 30 are lit the khatm is complete.">একেকজন একেকটা পারা নেন। একটা পারা পড়া হলে একটা বাতি জ্বলে, ৩০টা জ্বললেই খতম পূর্ণ।</dd></div>
+        <div><dt data-en="The Noor community">নূরের কমিউনিটি</dt><dd data-en="Share what is on your mind, ask for duas, and say ameen to the duas of others.">মনের কথা লিখুন, দোয়া চান, অন্যের দোয়ায় আমিন বলুন।</dd></div>
+      </dl>
+      <p class="note" data-en="The names in the pictures are samples, not real members.">ছবির নামগুলো নমুনা, কোনো সদস্যের নয়।</p>
+    </div>
+    <div class="pair">
+      <div class="ph"><img loading="lazy" src="site/family.webp" width="600" height="1290" data-alt="The family page showing who has prayed" alt="পরিবারের পাতা, কে কোন ওয়াক্ত পড়েছেন"></div>
+      <div class="ph"><img loading="lazy" src="site/khatm.webp" width="600" height="1290" data-alt="Khatm together, 8 of 30 lamps are lit" alt="সবাই মিলে খতম, ৩০টা বাতির ৮টা জ্বলছে"></div>
+    </div>
+  </div>
+  <div class="land" aria-hidden="true"><svg class="hills"><use href="#hills"/></svg><svg class="mosque" viewBox="0 0 330 250"><use href="#mosque"/></svg></div>
+  <svg class="field" aria-hidden="true"><use href="#field"/></svg>
+</section>
+
+<section class="sky isha part desk" id="pcapp" style="--at:70%">
+  <svg class="stars" aria-hidden="true"><path class="st" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="2.600"/></svg>
+  <div class="in">
+    <div class="words">
+      <p class="when"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/></svg><span data-en="Isha">এশা</span></p>
+      <h2 data-en="Working on a PC? Noor is there too">কাজ পিসিতে? নূর সেখানেও আছে</h2>
+      <dl>
+        <div><dt data-en="A small clock in the corner">কোণে ছোট্ট একটা ঘড়ি</dt><dd data-en="See how long is left until the next prayer while you work.">কাজের ফাঁকেই চোখে পড়বে পরের নামাজের কত বাকি।</dd></div>
+        <div><dt data-en="One search for everything">সবকিছু এক খোঁজে</dt><dd data-en="Press Ctrl and K, then type a surah, a dua or a page. Small spelling mistakes are fine.">Ctrl আর K চেপে লিখুন সূরা, দোয়া বা পাতার নাম। বানান একটু ভুল হলেও পেয়ে যাবেন।</dd></div>
+        <div><dt data-en="The same record on phone and PC">ফোন আর পিসিতে একই হিসাব</dt><dd data-en="Sign in and your prayer record matches on both. It stays safe even if you lose your phone.">লগইন করলে নামাজের হিসাব দুই জায়গায় মিলে যায়, ফোন হারালেও থেকে যায়।</dd></div>
+      </dl>
+    </div>
+    <div class="pcs">
+      <div class="win"><img loading="lazy" src="site/pc-quran.webp" width="1600" height="853" data-alt="The Quran on a PC, surahs on the left and ayahs on the right" alt="পিসিতে কুরআন, বাঁয়ে সূরার তালিকা আর ডানে আয়াত"></div>
+      <div class="win mini"><img loading="lazy" src="site/mini.webp" data-alt="The small clock with the time left until Fajr" alt="ছোট ঘড়ি, ফজর পর্যন্ত বাকি সময়"></div>
+    </div>
+  </div>
+  <div class="land" aria-hidden="true"><svg class="hills"><use href="#hills"/></svg><svg class="mosque" viewBox="0 0 330 250"><use href="#mosque"/></svg></div>
+  <svg class="field" aria-hidden="true"><use href="#field"/></svg>
+</section>
+
+<section class="ground">
+  <div class="in">
+    <h2 data-en="More that you will use">আরও যা যা কাজে লাগবে</h2>
+    <ul class="more">
+      <li data-en="<b>Ramadan</b>Sehri and iftar for each day, and your fasts"><b>রমজান</b>প্রতিদিনের সেহরি ও ইফতার, রোজার হিসাব</li>
+      <li data-en="<b>Qibla</b>Turn your phone and the needle shows the way"><b>কিবলা</b>ফোন ঘোরালেই কাঁটা দেখিয়ে দেবে</li>
+      <li data-en="<b>Missed prayers</b>Note how many are left and make them up one by one"><b>কাজা নামাজ</b>কতগুলো বাকি লিখে রাখুন, একটা একটা করে কমান</li>
+      <li data-en="<b>Traveller mode</b>How many rakats for each prayer on a journey"><b>মুসাফির মোড</b>সফরে কোন নামাজ কত রাকাত</li>
+      <li data-en="<b>Days off for women</b>Your streak is kept, and only you can see it"><b>মেয়েদের ছুটির দিন</b>হিসাব ভাঙে না, আর এটা শুধু আপনিই দেখেন</li>
+      <li data-en="<b>Zakat</b>Enter what you own and see how much is due"><b>যাকাত হিসাব</b>সম্পদ লিখলে যাকাত কত, হিসাব করে দেয়</li>
+      <li data-en="<b>Hijri calendar</b>Shab-e-Meraj, Shab-e-Barat and other days ahead"><b>হিজরি ক্যালেন্ডার</b>শবে মেরাজ, শবে বরাত, সামনের বিশেষ দিন</li>
+      <li data-en="<b>Month timetable</b>Make a beautiful picture of it and share"><b>মাসের সময়সূচি</b>সুন্দর ছবি বানিয়ে শেয়ার করা যায়</li>
+      <li data-en="<b>Themes and icons</b>Light, dark, and a look of your own"><b>থিম আর আইকন</b>দিনের রং, রাতের রং, নিজের পছন্দের সাজ</li>
+    </ul>
+  </div>
+</section>
+
+<section class="get" id="get">
+  <div class="in">
+    <h2 data-en="Get Noor">নূর নামিয়ে নিন</h2>
+    <p class="say" data-en="Prayer times, alarms, the Quran, duas, tasbih and Qibla will always be free for everyone.">নামাজের সময়, অ্যালার্ম, কুরআন, দোয়া, তাসবিহ আর কিবলা সবসময় সবার জন্য ফ্রি থাকবে।</p>
+    <div class="two-up">
+      <div>
+        <a class="btn a" href="https://github.com/mrnimebot1452/noor-releases/releases/latest/download/noor.apk"><svg aria-hidden="true"><use href="#droid"/></svg><span data-en="For Android phones<small>About 18 MB</small>">অ্যান্ড্রয়েড ফোনের জন্য<small>প্রায় ১৮ এমবি</small></span></a>
+        <ol>
+          <li data-en="Open the file when the download is done.">নামানো শেষ হলে ফাইলটা খুলুন।</li>
+          <li data-en="Allow it if your phone asks. Noor is not on the Play Store yet, so it asks the first time.">ফোন অনুমতি চাইলে দিয়ে দিন। নূর এখনো প্লে স্টোরে নেই, তাই প্রথমবার এটা জিজ্ঞেস করে।</li>
+          <li data-en="Tap “Install”. That is all.">“ইনস্টল” চাপুন। ব্যস।</li>
+        </ol>
+      </div>
+      <div>
+        <a class="btn w" href="https://github.com/mrnimebot1452/noor-pc-releases/releases/latest/download/Noor-Setup.exe"><svg aria-hidden="true"><use href="#pc"/></svg><span data-en="For Windows PCs<small>About 17 MB, Windows 10 and 11</small>">উইন্ডোজ পিসির জন্য<small>প্রায় ১৭ এমবি, উইন্ডোজ ১০ ও ১১</small></span></a>
+        <ol>
+          <li data-en="Open the Noor-Setup file when the download is done.">নামানো শেষ হলে Noor-Setup ফাইলটা খুলুন।</li>
+          <li data-en="If a blue warning appears, press “More info”, then “Run anyway”. Windows shows this for new apps.">নীল একটা সতর্কতা এলে “More info”, তারপর “Run anyway” চাপুন। নতুন অ্যাপে উইন্ডোজ এটা দেখায়।</li>
+          <li data-en="Finish the steps and Noor opens.">ধাপগুলো শেষ করুন, নূর খুলে যাবে।</li>
+        </ol>
+      </div>
+    </div>
+    <p class="note" data-en="Already have Noor? <a href=&quot;https://mrnimebot1452.github.io/noor-releases/open/&quot;>Open the app from here</a>. It will tell you when there is an update.">নূর আগে থেকেই আছে? তাহলে <a href="https://mrnimebot1452.github.io/noor-releases/open/">এখান থেকে অ্যাপটা খুলুন</a>। নতুন আপডেট এলে অ্যাপ নিজেই জানাবে।</p>
+  </div>
+</section>
+
+<section class="ground ask" id="ask">
+  <div class="in">
+    <h2 data-en="What people often ask">যা অনেকে জানতে চান</h2>
+    <details open><summary data-en="Do I have to pay?">টাকা দিতে হবে?</summary><p data-en="No. Everything for worship is free. There is an extra package called Premium with more themes, icons and ways to decorate the app. Without it, nothing about prayer, the Quran or duas is locked.">না। ইবাদতের সবকিছু ফ্রি। প্রিমিয়াম নামে একটা বাড়তি প্যাকেজ আছে, তাতে বেশি থিম, আইকন আর সাজানোর জিনিস থাকে। না নিলেও নামাজ, কুরআন বা দোয়ার কিছু আটকে থাকবে না।</p></details>
+    <details><summary data-en="Do I have to sign in?">লগইন করতেই হবে?</summary><p data-en="No. Prayer times, alarms, the Quran and duas work without it. You sign in to join the community or a family group, and to keep the same record on phone and PC.">না। লগইন ছাড়াই নামাজের সময়, অ্যালার্ম, কুরআন আর দোয়া চলবে। লগইন লাগে কমিউনিটি আর পরিবারের দলে যোগ দিতে, আর ফোন ও পিসিতে একই হিসাব রাখতে।</p></details>
+    <details><summary data-en="Does it work without internet?">ইন্টারনেট ছাড়া চলবে?</summary><p data-en="Prayer times, alarms, reading the Quran and duas do. You need internet to hear a recitation the first time, for the mosque map and for the community.">নামাজের সময়, অ্যালার্ম, কুরআন পড়া আর দোয়া চলবে। তেলাওয়াত প্রথমবার শুনতে, মসজিদের ম্যাপ দেখতে আর কমিউনিটিতে ইন্টারনেট লাগবে।</p></details>
+    <details><summary data-en="Is it on iPhone?">আইফোনে পাব?</summary><p data-en="Not yet. For now it is on Android phones and Windows PCs.">এখনো না। আপাতত অ্যান্ড্রয়েড ফোন আর উইন্ডোজ পিসিতে আছে।</p></details>
+    <details><summary data-en="Where does my location go?">আমার লোকেশন কোথায় যায়?</summary><p data-en="Your phone uses it to work out the prayer times, and we do not store it. If you would rather not share it, just pick your district.">লোকেশন দিয়ে নামাজের সময় বের হয় আপনার ফোনেই, আমরা সেটা জমা রাখি না। লোকেশন দিতে না চাইলে জেলার নাম বেছে নিলেই হবে।</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <a class="name" style="margin:0;color:#fff" href="#"><img src="site/logo.webp" alt="" width="42" height="42"><span data-en="Noor">নূর</span></a>
+    <p data-en="Noor speaks both Bangla and English. The pictures here show it in Bangla.">বাংলা আর ইংরেজি, দুই ভাষাতেই নূর চলে।</p>
+  </div>
+</footer>
+
+<script>
+{
+  // stars and mustard flowers: dots at places that stay the same on every visit
+  let seed = 7;
+  const r = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const dots = (n, f) => Array.from({length: n}, f).map(([x, y]) => `M${x.toFixed(0)} ${y.toFixed(0)}h.01`).join('');
+  blooms1.setAttribute('d', dots(150, () => [r() * 1440, 30 + r() * 34]));
+  blooms2.setAttribute('d', dots(90, () => [r() * 1440, 62 + r() * 50]));
+
+  const $ = i => document.getElementById(i), agent = navigator.userAgent, root = document.documentElement;
+  const touch = matchMedia('(pointer: coarse)').matches;
+  if (/iPhone|iPad/i.test(agent) || /Macintosh/.test(agent) && navigator.maxTouchPoints > 1) {
+    $('tip').textContent = 'আইফোনের জন্য নূর এখনো আসেনি। অ্যান্ড্রয়েড ফোন আর উইন্ডোজ পিসিতে পাবেন।';
+    $('tip').dataset.en = 'Noor is not on iPhone yet. You can get it on Android phones and Windows PCs.';
+  } else if (/Windows/i.test(agent)) {
+    const a = $('top').querySelector('.a'), w = $('top').querySelector('.w');
+    a.classList.add('two');
+    w.classList.remove('two');
+    a.before(w);
+  }
+
+  // the "Desktop site" switch of a phone browser: a wide page on a small screen
+  const far = () => root.classList.toggle('far', touch && innerWidth > 860 && (Math.min(screen.width, screen.height) < 600 || (visualViewport?.scale ?? 1) < .7));
+  far();
+  addEventListener('load', far);
+
+  // Bangla is in the page itself, English waits in data-en; ?lang=en opens it in English
+  const words = [...document.querySelectorAll('[data-en]')], pics = [...document.querySelectorAll('[data-alt]')];
+  for (const e of words) e.bn = e.innerHTML;
+  for (const e of pics) e.bn = e.alt;
+  function speak(en) {
+    root.lang = en ? 'en' : 'bn';
+    for (const e of words) e.innerHTML = en ? e.dataset.en : e.bn;
+    for (const e of pics) e.alt = en ? e.dataset.alt : e.bn;
+    document.title = en ? 'Noor, beside your prayers' : 'নূর, নামাজের সঙ্গী';
+    $('lang').textContent = en ? 'বাংলা' : 'English';
+    $('lang').lang = en ? 'bn' : 'en';
+  }
+  // stars stay clear of the words: a dot beside a Bangla letter can turn it into another one
+  const spots = Array.from({length: 170}, () => [r(), r() ** 1.500]);
+  function stars() {
+    for (const s of document.querySelectorAll('.st')) {
+      const sky = s.closest('.sky'), at = sky.getBoundingClientRect();
+      const text = [...sky.querySelectorAll('h1,h2,.words p,dt,dd,.btn,header a,button')].map(e => e.getBoundingClientRect());
+      const n = Math.min(170, 50 + at.width / 14), high = Math.min(at.height, 900);
+      s.setAttribute('d', spots.slice(0, n).map(([x, y]) => [x * at.width, y * high])
+        .filter(([x, y]) => !text.some(b => x > b.left - at.left - 10 && x < b.right - at.left + 10 && y > b.top - at.top - 10 && y < b.bottom - at.top + 10))
+        .map(([x, y]) => `M${x.toFixed(0)} ${y.toFixed(0)}h.01`).join(''));
+    }
+  }
+  let saved;
+  try { saved = localStorage.getItem('noor-lang'); } catch {}
+  speak((new URLSearchParams(location.search).get('lang') || saved) === 'en');
+  const watch = new ResizeObserver(stars);
+  watch.observe(document.body);
+  $('lang').onclick = () => {
+    const en = root.lang !== 'en';
+    speak(en);
+    stars();
+    try { localStorage.setItem('noor-lang', en ? 'en' : 'bn'); } catch {}
+  };
+}
+</script>
+</body>
+</html>
