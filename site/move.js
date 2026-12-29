@@ -15,6 +15,8 @@
     ['.pair .ph:last-child', 'translate(60px,110px) rotate(8deg) scale(.9)', true],
     ['.pcs>.win:first-child', 'perspective(1100px) translateY(110px) rotateX(24deg) scale(.92)', true],
     ['.pcs>.mini', 'translate(90px,70px) scale(.8)', true],
+    ['.door', 'perspective(1100px) translateY(90px) rotateX(12deg) scale(.95)'],
+    ['.side', up],
     ['.g>img', 'translateY(60px) scale(.94)'],
     ['.strip i', 'translateY(100%)'],
     ['.icons img', 'translateY(50px) scale(.5)'],
@@ -63,29 +65,54 @@
   }
   const all = () => { for (const e of [...waiting.keys()]) show(e); };
 
+  /** Gone below the screen again: it waits once more, so it plays each time the reader comes down to it.
+      Nobody sees this happen, and on the way up everything stands still. */
+  function below(entries) {
+    for (const x of entries) {
+      const e = x.target;
+      if (x.isIntersecting || waiting.has(e) || !x.rootBounds || x.boundingClientRect.top < x.rootBounds.bottom || e.contains(document.activeElement)) continue;
+      const [from, big] = home.get(e);
+      waiting.set(e, from);
+      e.classList.add('wait');
+      (big ? far : near).observe(e);
+    }
+  }
+
   function seen(entries) {
     entries.filter(x => x.isIntersecting && waiting.has(x.target)).forEach((x, i) => show(x.target, Math.min(i, 8) * 80));
     // jumped over by a link: already there when the reader comes back up
     for (const e of [...waiting.keys()]) if (e.getClientRects().length && e.getBoundingClientRect().bottom < 0) show(e);
   }
 
-  let near, far;
+  const home = new Map(); // where each one comes from, for the next time
+  let near, far, under;
   // A phone with animations switched off (battery saver does it too) gets a still page.
-  // An address ending in ?move=1 asks for the movement all the same.
-  const asked = new URLSearchParams(location.search).get('move') === '1';
+  // An address ending in ?move=1 asks for the movement all the same. The browser remembers it, so
+  // the next page and the other sites of Noor move as well; ?move=0 forgets it.
+  let asked = new URLSearchParams(location.search).get('move');
+  try {
+    if (asked === '1') localStorage.setItem('noor-move', '1');
+    else if (asked === '0') localStorage.removeItem('noor-move');
+    asked = asked !== '0' && localStorage.getItem('noor-move') === '1' || asked === '1';
+  } catch { asked = asked === '1'; }
+  document.documentElement.classList.toggle('moving', asked);
   if (asked) for (const s of document.styleSheets) for (const r of s.cssRules) {
     if (r.media?.mediaText.includes('prefers-reduced-motion')) r.media.mediaText = r.media.mediaText.includes('no-preference') ? 'all' : 'not all';
   }
   if (asked || !matchMedia('(prefers-reduced-motion: reduce)').matches) try {
     near = new IntersectionObserver(seen, {rootMargin: '0px 0px -7% 0px'});
     far = new IntersectionObserver(seen, {rootMargin: '0px 0px -22% 0px'});
+    under = new IntersectionObserver(below, {rootMargin: '9999px 0px 180px 0px'});
     for (const [what, from, big] of list) for (const e of document.querySelectorAll(what)) {
       waiting.set(e, from);
+      home.set(e, [from, big]);
       e.classList.add('wait');
       (big ? far : near).observe(e);
+      under.observe(e);
     }
     // the end of the page: nothing may still be waiting
-    const end = new IntersectionObserver(x => { if (x.some(y => y.isIntersecting)) setTimeout(all, 1500); });
+    let atEnd = false;
+    const end = new IntersectionObserver(x => { atEnd = x.at(-1).isIntersecting; if (atEnd) setTimeout(() => atEnd && all(), 1500); });
     end.observe(document.querySelector('footer'));
     addEventListener('beforeprint', all);
     document.addEventListener('focusin', e => { for (const w of [...waiting.keys()]) if (w.contains(e.target)) show(w); });
