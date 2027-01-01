@@ -16,8 +16,9 @@
   if (!$('tip')) {
     if (/Windows/i.test(agent)) document.querySelector('.two-up')?.classList.add('pcfirst');
   } else if (/iPhone|iPad/i.test(agent) || /Macintosh/.test(agent) && navigator.maxTouchPoints > 1) {
-    $('tip').textContent = 'আইফোনের জন্য নূর এখনো আসেনি। অ্যান্ড্রয়েড ফোন আর উইন্ডোজ পিসিতে পাবেন।';
-    $('tip').dataset.en = 'Noor is not on iPhone yet. You can get it on Android phones and Windows PCs.';
+    const bn = 'আইফোনের জন্য নূর এখনো আসেনি। অ্যান্ড্রয়েড ফোন আর উইন্ডোজ পিসিতে পাবেন।', en = 'Noor is not on iPhone yet. You can get it on Android phones and Windows PCs.';
+    $('tip').textContent = root.lang === 'en' ? en : bn;
+    if (root.lang !== 'en') $('tip').dataset.en = en;
   } else if (/Windows/i.test(agent)) {
     const a = $('top').querySelector('.a'), w = $('top').querySelector('.w');
     a.classList.add('two');
@@ -30,7 +31,9 @@
   far();
   addEventListener('load', far);
 
-  // Bangla is in the page itself, English waits in data-en; ?lang=en opens it in English
+  // Bangla is in the page itself, English waits in data-en; ?lang=en opens it in English.
+  // The pages under en/ are in English for good: their button leads to the same page in Bangla.
+  const to = $('lang').dataset.to;
   const words = [...document.querySelectorAll('[data-en]')], pics = [...document.querySelectorAll('[data-alt]')];
   for (const e of words) e.bn = e.innerHTML;
   for (const e of pics) e.bn = e.alt;
@@ -57,11 +60,12 @@
   try { saved = localStorage.getItem('noor-lang'); } catch {}
   const asked = new URLSearchParams(location.search).get('lang');
   if (asked) try { localStorage.setItem('noor-lang', asked === 'en' ? 'en' : 'bn'); } catch {} // the next page follows
-  speak((asked || saved) === 'en');
+  if (!to) speak((asked || saved) === 'en');
   const watch = new ResizeObserver(stars);
   watch.observe(document.body);
   setTimeout(stars, 1300); // the words of the first screen have landed now
   $('lang').onclick = () => {
+    if (to) return location.assign(to + location.hash);
     const en = root.lang !== 'en';
     speak(en);
     stars();
