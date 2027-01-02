@@ -1,120 +1,118 @@
 'use strict';
-// Things rise into place as the reader scrolls. The same file serves both sites
-// (tool/root/site/move.js and tool/shop/move.js); run tool/site_preview.py after a change.
+// Things rise into place as the reader scrolls down and go back the same way when the reader
+// scrolls up, as often as one likes: each movement hangs on the place of the page, not on a clock.
+// The same file serves all three sites of NoorGhor (noor: tool/root/site and tool/shop; noor-policy).
 // Only this script hides anything, so without it the page is simply there.
 {
-  const up = 'translateY(54px)', left = 'translateX(-68px)', right = 'translateX(68px)';
-  // what moves, where it comes from, and if it is big: big things wait until more of them is in view
+  const root = document.documentElement, soft = root.classList.contains('soft'), still = root.classList.contains('still');
+  const up = 'translateY(54px)', left = 'translateX(-60px)', right = 'translateX(60px)';
+  // what moves, where it comes from, and over how much of the screen's height (.3 when not said)
   const list = [
-    ['.words h2,.in>h2,#s0 h2,.again h2', 'words'],
-    ['.part .when,.part .note,.get .say,.get .note,.again .say,#s0 .sub,.free', up],
+    ['.words h2,.in>h2,#s0 h2,.again h2,.top h2,.promises h2,.quick h2,.ask h2', 'words'],
+    ['.part .when,.part .note,.get .say,.get .note,.again .say,#s0 .sub,.free,.top p,.ask p,.warn,.side', up],
     ['.part:not(.flip,.desk) dl>div,.two-up>div:first-child>.btn', left],
     ['.part.flip dl>div,.two-up>div:last-child>.btn', right],
     ['.desk dl>div,.more li,.two-up li,.ask details,.steps li,.g h3,.g p,.small li', up],
-    ['.pair .ph:first-child', 'translate(-60px,110px) rotate(-8deg) scale(.9)', true],
-    ['.pair .ph:last-child', 'translate(60px,110px) rotate(8deg) scale(.9)', true],
-    ['.pcs>.win:first-child', 'perspective(1100px) translateY(110px) rotateX(24deg) scale(.92)', true],
-    ['.pcs>.mini', 'translate(90px,70px) scale(.8)', true],
-    ['.door', 'perspective(1100px) translateY(90px) rotateX(12deg) scale(.95)'],
-    ['.side', up],
-    ['.g>img', 'translateY(60px) scale(.94)'],
-    ['.strip i', 'translateY(100%)'],
-    ['.icons img', 'translateY(50px) scale(.5)'],
+    ['.pair .ph:first-child', 'translate(-50px,110px) rotate(-8deg) scale(.9)', .5],
+    ['.pair .ph:last-child', 'translate(50px,110px) rotate(8deg) scale(.9)', .5],
+    ['.pcs>.win:first-child', 'perspective(1100px) translateY(110px) rotateX(24deg) scale(.92)', .5],
+    ['.pcs>.mini', 'translate(90px,70px) scale(.8)', .5],
+    ['.doors>.door', 'perspective(1100px) translateY(90px) rotateX(12deg) scale(.95)', .42],
+    ['.item', 'translateY(46px) scale(.9)'],
     ['.again .fields', right],
-    ['#plans', 'cards'],
+    ['#plans', 'each'],
+    ['.lead', 'translateX(-50px)'],
+    ['.quick li,.tips li', 'translateY(60px) scale(.95)'],
+    ['.promises li', 'translateY(70px) scale(.92)'],
+    ['.cards .card:nth-child(odd),.door-card:nth-child(odd)', 'perspective(1100px) translate(-46px,100px) rotateX(14deg) rotate(-4deg) scale(.92)', .42],
+    ['.cards .card:nth-child(even),.door-card:nth-child(even)', 'perspective(1100px) translate(46px,100px) rotateX(14deg) rotate(4deg) scale(.92)', .42],
+    ['.q:nth-child(odd)', left],
+    ['.q:nth-child(even)', right],
+    ['#links', 'each'],
   ];
-  const waiting = new Map(), ease = 'cubic-bezier(.16,1,.3,1)';
+  const byPage = 'ViewTimeline' in self;
+  let running = [], high = 0;
 
-  const rise = (e, from, delay, duration = 900) =>
-    e.animate([{opacity: 0, transform: from}, {opacity: 1, offset: .55}, {opacity: 1, transform: 'none'}], {duration, delay, easing: ease, fill: 'backwards'});
-
-  /** A heading comes word by word; afterwards it is plain text again. */
-  function words(h, delay) {
-    if (h.children.length) return rise(h, up, delay);
-    const spans = h.textContent.split(/(\s+)/).map(w => {
-      if (!w.trim()) return document.createTextNode(w);
-      const s = document.createElement('span');
-      s.textContent = w;
-      s.className = 'word';
-      return s;
-    });
-    h.replaceChildren(...spans);
-    let last;
-    spans.filter(s => s.className).forEach((s, i) => last = rise(s, 'translateY(.9em) rotate(4deg)', delay + i * 75));
-    // the language may have been changed meanwhile: then the spans are gone already
-    if (last) last.onfinish = () => { if (last.effect.target.parentNode === h) h.textContent = h.textContent; };
-  }
-
-  /** The plans of the shop come from the server, sometimes after the reader is here. */
-  function cards(box, delay) {
-    const go = () => [...box.children].forEach((c, i) => rise(c, 'translateY(70px) scale(.92)', delay + i * 110));
-    if (box.children.length) return go();
-    const late = new MutationObserver(() => { late.disconnect(); go(); });
-    late.observe(box, {childList: true});
-  }
-
-  function show(e, delay) {
-    const from = waiting.get(e);
-    if (!from) return;
-    waiting.delete(e);
-    near.unobserve(e);
-    far.unobserve(e);
-    e.classList.remove('wait');
-    if (delay === undefined) return;
-    from === 'words' ? words(e, delay) : from === 'cards' ? cards(e, delay) : rise(e, from, delay);
-  }
-  const all = () => { for (const e of [...waiting.keys()]) show(e); };
-
-  /** Gone below the screen again: it waits once more, so it plays each time the reader comes down to it.
-      Nobody sees this happen, and on the way up everything stands still. */
-  function below(entries) {
-    for (const x of entries) {
-      const e = x.target;
-      if (x.isIntersecting || waiting.has(e) || !x.rootBounds || x.boundingClientRect.top < x.rootBounds.bottom || e.contains(document.activeElement)) continue;
-      const [from, big] = home.get(e);
-      waiting.set(e, from);
-      e.classList.add('wait');
-      (big ? far : near).observe(e);
+  const place = e => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; };
+  /** e comes in while the page moves from `start` to `start + span` (parts of the screen's height) after
+      `seen` has reached the lower edge. Near the end of the page there is less way to go. */
+  function tie(e, from, start, span, seen = e) {
+    const h = innerHeight, top = place(seen), way = root.scrollHeight - top; // px that seen can still rise above the edge
+    if (top < h * .96) return; // on the first screen everything simply stands there
+    let a = start * h, b = (start + span) * h;
+    if (b > way * .92) { const k = way * .92 / b; a *= k; b *= k; }
+    const frames = [{opacity: 0, transform: soft ? 'translateY(16px)' : from, easing: 'cubic-bezier(.2,.7,.3,1)'}, {opacity: 1, offset: .6}, {opacity: 1, transform: 'none'}];
+    // opacity is there early, so that words are never read half faded
+    if (byPage) running.push({a: e.animate(frames, {fill: 'both', timeline: new ViewTimeline({subject: seen, axis: 'block'}), rangeStart: `cover ${a}px`, rangeEnd: `cover ${b}px`})});
+    else {
+      const m = e.animate(frames, {fill: 'both', duration: 1000});
+      m.pause();
+      running.push({a: m, from: top - h + a, span: b - a});
     }
   }
-
-  function seen(entries) {
-    entries.filter(x => x.isIntersecting && waiting.has(x.target)).forEach((x, i) => show(x.target, Math.min(i, 8) * 80));
-    // jumped over by a link: already there when the reader comes back up
-    for (const e of [...waiting.keys()]) if (e.getClientRects().length && e.getBoundingClientRect().bottom < 0) show(e);
-  }
-
-  const home = new Map(); // where each one comes from, for the next time
-  let near, far, under;
-  // A phone with animations switched off (battery saver does it too) gets a still page.
-  // An address ending in ?move=1 asks for the movement all the same. The browser remembers it, so
-  // the next page and the other sites of Noor move as well; ?move=0 forgets it.
-  let asked = new URLSearchParams(location.search).get('move');
-  try {
-    if (asked === '1') localStorage.setItem('noor-move', '1');
-    else if (asked === '0') localStorage.removeItem('noor-move');
-    asked = asked !== '0' && localStorage.getItem('noor-move') === '1' || asked === '1';
-  } catch { asked = asked === '1'; }
-  document.documentElement.classList.toggle('moving', asked);
-  if (asked) for (const s of document.styleSheets) for (const r of s.cssRules) {
-    if (r.media?.mediaText.includes('prefers-reduced-motion')) r.media.mediaText = r.media.mediaText.includes('no-preference') ? 'all' : 'not all';
-  }
-  if (asked || !matchMedia('(prefers-reduced-motion: reduce)').matches) try {
-    near = new IntersectionObserver(seen, {rootMargin: '0px 0px -7% 0px'});
-    far = new IntersectionObserver(seen, {rootMargin: '0px 0px -22% 0px'});
-    under = new IntersectionObserver(below, {rootMargin: '9999px 0px 180px 0px'});
-    for (const [what, from, big] of list) for (const e of document.querySelectorAll(what)) {
-      waiting.set(e, from);
-      home.set(e, [from, big]);
-      e.classList.add('wait');
-      (big ? far : near).observe(e);
-      under.observe(e);
+  function words(h) {
+    if (!h.children.length) {
+      h.replaceChildren(...h.textContent.split(/(\s+)/).map(w => {
+        if (!w.trim()) return document.createTextNode(w);
+        const s = document.createElement('span');
+        s.textContent = w;
+        s.className = 'word';
+        return s;
+      }));
+      changed.observe(h, {childList: true});
     }
-    // the end of the page: nothing may still be waiting
-    let atEnd = false;
-    const end = new IntersectionObserver(x => { atEnd = x.at(-1).isIntersecting; if (atEnd) setTimeout(() => atEnd && all(), 1500); });
-    end.observe(document.querySelector('footer'));
-    addEventListener('beforeprint', all);
-    document.addEventListener('focusin', e => { for (const w of [...waiting.keys()]) if (w.contains(e.target)) show(w); });
-  } catch { for (const e of document.querySelectorAll('.wait')) e.classList.remove('wait'); }
+    [...h.children].forEach((s, i) => s.className === 'word' && tie(s, 'translateY(.9em) rotate(4deg)', .02 + i * .022, .24, h));
+  }
+  // another language puts other words into a heading
+  const changed = new MutationObserver(l => { if (l.some(m => !m.target.querySelector('.word'))) later(); });
+
+  function build() {
+    for (const r of running) r.a.cancel();
+    running = [];
+    high = root.scrollHeight;
+    const rows = new Map(); // things beside each other come one after the other
+    for (const [what, from, span = .3] of list) for (const e of document.querySelectorAll(what)) {
+      if (!e.offsetParent) continue;
+      if (from === 'words') words(e);
+      else for (const c of from === 'each' ? e.children : [e]) {
+        const key = e.parentNode.className + Math.round(place(c)), i = rows.get(key) ?? 0;
+        rows.set(key, i + 1);
+        tie(c, from === 'each' ? 'translateY(70px) scale(.92)' : from, Math.min(i, 6) * .035, span);
+      }
+    }
+    follow();
+  }
+  let asked = false, timer = 0;
+  function follow() {
+    asked = false;
+    if (!byPage) for (const r of running) r.a.currentTime = Math.max(0, Math.min(1, (scrollY - r.from) / r.span)) * 1000;
+  }
+  const later = () => { clearTimeout(timer); timer = setTimeout(build, 60); };
+  if (!still) {
+    build();
+    if (!byPage) addEventListener('scroll', () => { if (!asked) { asked = true; requestAnimationFrame(follow); } }, {passive: true});
+    new ResizeObserver(() => { if (Math.abs(root.scrollHeight - high) > 4) later(); }).observe(document.body);
+    addEventListener('resize', later);
+    addEventListener('beforeprint', () => { for (const r of running) r.a.cancel(); });
+  }
+
+  // drawings rest while nobody sees them
+  const view = new IntersectionObserver(l => { for (const x of l) x.target.classList.toggle('away', !x.isIntersecting); }, {rootMargin: '80px'});
+  for (const e of document.querySelectorAll('.hero,.sky,.art,.scene,.night')) view.observe(e);
+
+  // the switch at the foot of the page
+  const b = document.createElement('button'), full = root.classList.contains('full');
+  b.type = 'button';
+  b.className = 'moving';
+  const name = () => b.textContent = root.lang === 'en' ? full ? 'Turn animation off' : 'Turn animation on' : full ? 'অ্যানিমেশন বন্ধ করুন' : 'অ্যানিমেশন চালু করুন';
+  b.onclick = () => {
+    try { localStorage.setItem('noor-move', full ? '0' : '1'); } catch {}
+    const u = new URL(location);
+    u.searchParams.delete('move');
+    u.hash = '';
+    u.href === location.href ? location.reload() : location.replace(u);
+  };
+  name();
+  new MutationObserver(name).observe(root, {attributeFilter: ['lang']});
+  document.querySelector('footer .in').append(b);
 }
